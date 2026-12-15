@@ -1011,9 +1011,9 @@ const olist=a=>`<ol class="esteps">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
 function erInit(){const P=document.getElementById('erPanel');if(!P)return;
  const show=n=>{const r=ROOMS[n];RD.n=n;document.querySelectorAll('.door').forEach((d,i)=>d.classList.toggle('on',i===n));P.style.setProperty('--c',r.c);
   P.innerHTML=`<div class="erback"><button type="button" class="erbk" aria-label="חזרה לדלתות"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>חזרה לדלתות</button><b>חדר ${n+1} · ${r.s}</b></div><div class="rflow">
-    <div class="rstep"><em>1</em><b>Notebook לחדר</b><span>אחד פותח Notebook ומשתף את כל חברי החדר כעורכים.</span></div>
-    <div class="rstep"><em>2</em><b>כולם מעלים חומר</b><span>כל אחד מוסיף למחברת מקור אחד מהמקצוע.</span></div>
-    <div class="rstep"><em>3</em><b>יוצרים תוצר</b><span>בוחרים יחד תוצר מהרשימה, ויוצרים אותו מכל המקורות.</span></div>
+    <div class="rstep"><em>1</em><b>Notebook לחדר</b><span>אחד פותח Notebook ומשתף מסך בזום.</span></div>
+    <div class="rstep"><em>2</em><b>כולם שולחים חומר</b><span>כל אחד שולח בצ׳אט של הזום קובץ או קישור מהמקצוע, והוא מעלה למחברת.</span></div>
+    <div class="rstep"><em>3</em><b>יוצרים תוצר</b><span>בוחרים יחד תוצר מהרשימה, וכולם אומרים מה לבקש ממנו.</span></div>
     <div class="rstep"><em>4</em><b>שקף במצגת</b><span>מוסיפים שקף עם השמות של כולם וקישור לתוצר.</span></div></div>
    <div class="rprods">${PRODS.map(x=>`<span>${x}</span>`).join('')}</div>
    <button type="button" class="ebtn rdopen">המצגת של החדר</button>`;P.querySelector('.erbk').onclick=()=>{P.innerHTML=''};};
