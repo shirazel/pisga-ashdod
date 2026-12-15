@@ -213,6 +213,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#EEF4F6;font-family:'H
 .rprods span{font:700 22px 'Heebo',sans-serif;padding:8px 20px;border-radius:999px;background:#fff;border:3px solid var(--c);color:var(--deep)}
 .erpanel .rdopen{align-self:center;font-size:26px;padding:12px 40px;background:var(--c);border:0;cursor:pointer}
 #roomsRoot{height:100%}
+.rbtns{display:flex;gap:16px;justify-content:center}
+.erpanel .rnb{font-size:26px;padding:12px 40px;background:#fff;color:var(--c);border:3px solid var(--c);align-self:center}
+.erpanel .rnb.off{opacity:.7}
 </style>
 <style>
 /* בלי שטח לבן ריק: התיבה בגודל התוכן, והרובריקות ממלאות */
@@ -1002,6 +1005,7 @@ const ROOMS=[
  {c:'#0181C9',s:'אנגלית',tests:[['מבחן 2 · יסודי · כיתה ו׳','הבנת הנקרא וכתיבה קצרה',[20,13,7]],['מבחן 5 · תיכון · כיתה י״א','טקסט טיעוני: הבנה והבעת עמדה',[20,8,1]]],bonus:'בוחן תרגול באנגלית עם משוב לתלמיד באנגלית פשוטה.',note:'המבחן באנגלית והמחוון בעברית. בחרו באיזו שפה יוצא המשוב לתלמיד.'},
  {c:'#E2448F',s:'ספרות',tests:[['מבחן 4 · חטיבה · כיתה ט׳','סיפור קצר: הספסל הירוק',[20,10,4]],['מבחן 6 · תיכון · כיתה י׳','שיר: שיר לבית שנעזב',[20,9,1]]],bonus:'פודקאסט קצר או סרטון פתיחה על הסיפור או על השיר.',note:'בפרשנות יש יותר מתשובה נכונה אחת. האם ה-Notebook מקבל פרשנות אחרת שמנומקת היטב?'}
 ];
+const NB=['','',''];/* קישורי ה-Notebook של החדרים: חדר 1, 2, 3 */
 const PRODS=['מצגת','אינפוגרפיקה','פודקאסט','סרטון הסבר','מפת חשיבה','כרטיסיות','בוחן תרגול','דוח או סיכום'];
 const EXAMDOC='https://drive.google.com/drive/folders/1KvNuiasGXbxwLemiQKpqpRK_J5w-Rnoe';
 const TDOC={'מבחן 1':['https://docs.google.com/document/d/1RPav5iYTlnQ2c8JkXN8JYRvyf5Alm9fW8zzMS9QjN2M/edit?usp=sharing','https://docs.google.com/document/d/1pBo0sW6N7ZlNIAtY_DMr8f3s_VE_TfUsIA1CgV5FgSM/edit?usp=sharing','https://docs.google.com/document/d/1CULxmc8NoGA20eY42HL_Hi6vjx4Saw9eUPjXAY7xdgw/edit?usp=sharing'],'מבחן 2':['https://docs.google.com/document/d/1DV2KD5MgW_2Y9Wnk94wZbgv_OV--HvXenBbSjti6wzw/edit?usp=sharing','https://docs.google.com/document/d/1z85TkcW9MVdCvC6OL0cK7NfqZQAi_Rej4Juzk90awDc/edit?usp=sharing','https://docs.google.com/document/d/1YIH4_NSAq9nQ38Xe9Kn4ErD4ut5sd_wVaFyAteAKVLs/edit?usp=sharing'],'מבחן 3':['https://docs.google.com/document/d/1Xvg3QHQYAmyc-EETO_7qnD8adIgZ-KjKiLjYzEyybU4/edit?usp=sharing','https://docs.google.com/document/d/1xspB5tMya_NTiXvojRJMtzh8MT9IIZph5XuGUjzLSOw/edit?usp=sharing','https://docs.google.com/document/d/1nfy8bpQOt_D3bG0H1Mriwmj-IIJeR1MllcJz0W4i6YI/edit?usp=sharing'],'מבחן 4':['https://docs.google.com/document/d/1pOod9N7SZbvQJTPMx7sOaFagyXcri2HE94DFNhQhC6E/edit?usp=sharing','https://docs.google.com/document/d/1rA076nTG2tIPzvrGnOYOnWkoXfkEOJK2XjDyIXItaCg/edit?usp=sharing','https://docs.google.com/document/d/1g4L3ZWa6w1FvgfmgjmldR0OgYsxvy_j6IQPXIC4al2s/edit?usp=sharing'],'מבחן 5':['https://docs.google.com/document/d/1WIlDFTtPCn36uweifcdTnD0Yy6L2ziy8BA9Cz1m6KgU/edit?usp=sharing','https://docs.google.com/document/d/1HGYcsrG9N49X1yokXVfZkjQ8_sW-TAltsz1w3nkusqQ/edit?usp=sharing','https://docs.google.com/document/d/1pA_zq-vHR9XVCoZTEG5i-_ShmknScJfh_e5t-f_U61g/edit?usp=sharing'],'מבחן 6':['https://docs.google.com/document/d/1abxN_6lBZvRw1vgJ158euMhbTleGTGZw23DtzUig9Wo/edit?usp=sharing','https://docs.google.com/document/d/1c_LYHWKxQtuGsGl1iJKVt3VMvrQHv_KsvQkVWeXYg90/edit?usp=sharing','https://docs.google.com/document/d/1SNW1_PfuaslbrNOQrzdjGf6ckQLrrKeljcFJcXXsljo/edit?usp=sharing']};
@@ -1011,12 +1015,12 @@ const olist=a=>`<ol class="esteps">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
 function erInit(){const P=document.getElementById('erPanel');if(!P)return;
  const show=n=>{const r=ROOMS[n];RD.n=n;document.querySelectorAll('.door').forEach((d,i)=>d.classList.toggle('on',i===n));P.style.setProperty('--c',r.c);
   P.innerHTML=`<div class="erback"><button type="button" class="erbk" aria-label="חזרה לדלתות"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>חזרה לדלתות</button><b>חדר ${n+1} · ${r.s}</b></div><div class="rflow">
-    <div class="rstep"><em>1</em><b>Notebook לחדר</b><span>אחד פותח Notebook ומשתף מסך בזום.</span></div>
-    <div class="rstep"><em>2</em><b>כולם שולחים חומר</b><span>כל אחד שולח בצ׳אט של הזום קובץ או קישור מהמקצוע, והוא מעלה למחברת.</span></div>
-    <div class="rstep"><em>3</em><b>יוצרים תוצר</b><span>בוחרים יחד תוצר מהרשימה, וכולם אומרים מה לבקש ממנו.</span></div>
+    <div class="rstep"><em>1</em><b>Notebook של החדר</b><span>פותחים את ה-Notebook של החדר בכפתור למטה. כבר שיתפתי אתכם.</span></div>
+    <div class="rstep"><em>2</em><b>כולם מוסיפים מקור</b><span>כל אחד מוסיף למחברת מקור אחד מהמקצוע: קובץ, קישור או טקסט.</span></div>
+    <div class="rstep"><em>3</em><b>יוצרים תוצר</b><span>בוחרים יחד תוצר מהרשימה, ויוצרים אותו מכל המקורות.</span></div>
     <div class="rstep"><em>4</em><b>שקף במצגת</b><span>מוסיפים שקף עם השמות של כולם וקישור לתוצר.</span></div></div>
    <div class="rprods">${PRODS.map(x=>`<span>${x}</span>`).join('')}</div>
-   <button type="button" class="ebtn rdopen">המצגת של החדר</button>`;P.querySelector('.erbk').onclick=()=>{P.innerHTML=''};};
+   <div class="rbtns">${NB[n]?`<a class="ebtn rnb" href="${NB[n]}" target="_blank" rel="noopener">ה-Notebook של החדר</a>`:`<span class="ebtn rnb off">הקישור ל-Notebook יגיע בצ׳אט</span>`}<button type="button" class="ebtn rdopen">המצגת של החדר</button></div>`;P.querySelector('.erbk').onclick=()=>{P.innerHTML=''};};
  document.querySelectorAll('.door').forEach(d=>d.addEventListener('click',()=>show(+d.dataset.room)));rdBind(document.getElementById('roomsRoot'))}
 function roomsInit(){const P=document.getElementById('roomPanel'),root=document.getElementById('roomsRoot');if(!P)return;
  const show=n=>{const r=ROOMS[n];RD.n=n;document.querySelectorAll('.door').forEach((d,i)=>d.classList.toggle('on',i===n));
