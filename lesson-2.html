@@ -205,6 +205,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#EEF4F6;font-family:'H
 .erpanel .erroom .etest{padding:8px 18px}.erpanel .etest small{font-size:18px}.erpanel .etest>b{font-size:26px}.erpanel a.etest i{font-size:18px}
 .erpanel .erroom .enote{font-size:22px;padding:14px 22px;margin:0}
 .erpanel .ebtn{font-size:22px}
+/* חדרים: תוצרים ומצגת */
+.rmain{height:100%;display:flex;flex-direction:column}
+.rmain .erow{flex:1;min-height:0}
+.rmain:has(.erpanel:not(:empty)) .raopenrow{display:none}
+.rprods{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.rprods span{font:700 22px 'Heebo',sans-serif;padding:8px 20px;border-radius:999px;background:#fff;border:3px solid var(--c);color:var(--deep)}
+.erpanel .rdopen{align-self:center;font-size:26px;padding:12px 40px;background:var(--c);border:0;cursor:pointer}
+#roomsRoot{height:100%}
 </style>
 <style>
 /* בלי שטח לבן ריק: התיבה בגודל התוכן, והרובריקות ממלאות */
@@ -994,25 +1002,27 @@ const ROOMS=[
  {c:'#0181C9',s:'אנגלית',tests:[['מבחן 2 · יסודי · כיתה ו׳','הבנת הנקרא וכתיבה קצרה',[20,13,7]],['מבחן 5 · תיכון · כיתה י״א','טקסט טיעוני: הבנה והבעת עמדה',[20,8,1]]],bonus:'בוחן תרגול באנגלית עם משוב לתלמיד באנגלית פשוטה.',note:'המבחן באנגלית והמחוון בעברית. בחרו באיזו שפה יוצא המשוב לתלמיד.'},
  {c:'#E2448F',s:'ספרות',tests:[['מבחן 4 · חטיבה · כיתה ט׳','סיפור קצר: הספסל הירוק',[20,10,4]],['מבחן 6 · תיכון · כיתה י׳','שיר: שיר לבית שנעזב',[20,9,1]]],bonus:'פודקאסט קצר או סרטון פתיחה על הסיפור או על השיר.',note:'בפרשנות יש יותר מתשובה נכונה אחת. האם ה-Notebook מקבל פרשנות אחרת שמנומקת היטב?'}
 ];
+const PRODS=['מצגת','אינפוגרפיקה','פודקאסט','סרטון הסבר','מפת חשיבה','כרטיסיות','בוחן תרגול','דוח או סיכום'];
 const EXAMDOC='https://drive.google.com/drive/folders/1KvNuiasGXbxwLemiQKpqpRK_J5w-Rnoe';
 const TDOC={'מבחן 1':['https://docs.google.com/document/d/1RPav5iYTlnQ2c8JkXN8JYRvyf5Alm9fW8zzMS9QjN2M/edit?usp=sharing','https://docs.google.com/document/d/1pBo0sW6N7ZlNIAtY_DMr8f3s_VE_TfUsIA1CgV5FgSM/edit?usp=sharing','https://docs.google.com/document/d/1CULxmc8NoGA20eY42HL_Hi6vjx4Saw9eUPjXAY7xdgw/edit?usp=sharing'],'מבחן 2':['https://docs.google.com/document/d/1DV2KD5MgW_2Y9Wnk94wZbgv_OV--HvXenBbSjti6wzw/edit?usp=sharing','https://docs.google.com/document/d/1z85TkcW9MVdCvC6OL0cK7NfqZQAi_Rej4Juzk90awDc/edit?usp=sharing','https://docs.google.com/document/d/1YIH4_NSAq9nQ38Xe9Kn4ErD4ut5sd_wVaFyAteAKVLs/edit?usp=sharing'],'מבחן 3':['https://docs.google.com/document/d/1Xvg3QHQYAmyc-EETO_7qnD8adIgZ-KjKiLjYzEyybU4/edit?usp=sharing','https://docs.google.com/document/d/1xspB5tMya_NTiXvojRJMtzh8MT9IIZph5XuGUjzLSOw/edit?usp=sharing','https://docs.google.com/document/d/1nfy8bpQOt_D3bG0H1Mriwmj-IIJeR1MllcJz0W4i6YI/edit?usp=sharing'],'מבחן 4':['https://docs.google.com/document/d/1pOod9N7SZbvQJTPMx7sOaFagyXcri2HE94DFNhQhC6E/edit?usp=sharing','https://docs.google.com/document/d/1rA076nTG2tIPzvrGnOYOnWkoXfkEOJK2XjDyIXItaCg/edit?usp=sharing','https://docs.google.com/document/d/1g4L3ZWa6w1FvgfmgjmldR0OgYsxvy_j6IQPXIC4al2s/edit?usp=sharing'],'מבחן 5':['https://docs.google.com/document/d/1WIlDFTtPCn36uweifcdTnD0Yy6L2ziy8BA9Cz1m6KgU/edit?usp=sharing','https://docs.google.com/document/d/1HGYcsrG9N49X1yokXVfZkjQ8_sW-TAltsz1w3nkusqQ/edit?usp=sharing','https://docs.google.com/document/d/1pA_zq-vHR9XVCoZTEG5i-_ShmknScJfh_e5t-f_U61g/edit?usp=sharing'],'מבחן 6':['https://docs.google.com/document/d/1abxN_6lBZvRw1vgJ158euMhbTleGTGZw23DtzUig9Wo/edit?usp=sharing','https://docs.google.com/document/d/1c_LYHWKxQtuGsGl1iJKVt3VMvrQHv_KsvQkVWeXYg90/edit?usp=sharing','https://docs.google.com/document/d/1SNW1_PfuaslbrNOQrzdjGf6ckQLrrKeljcFJcXXsljo/edit?usp=sharing']};
 const EXAM_PROMPT='בדיקת תשובת תלמיד לפי המחוון שבמקורות בלבד.\nלכל שאלה: ניקוד, הקריטריון מהמחוון והסבר במשפט אחד.\nבסוף: ציון כולל ומשוב קצר לתלמיד.\nשגיאות כתיב לא מורידות נקודות.';
 const ZOOM_PROMPT='הפוך את ההקלטה למדריך אישי בשבילי.\nמדריך צעד אחר צעד, בשפה פשוטה, עם כותרת לכל שלב.\nבכל שלב: מה לוחצים, ומה אמור לקרות.\nבסוף: טעויות נפוצות ואיך מתקנים אותן.';
 const olist=a=>`<ol class="esteps">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
 function erInit(){const P=document.getElementById('erPanel');if(!P)return;
- const show=n=>{const r=ROOMS[n];document.querySelectorAll('.door').forEach((d,i)=>d.classList.toggle('on',i===n));P.style.setProperty('--c',r.c);
+ const show=n=>{const r=ROOMS[n];RD.n=n;document.querySelectorAll('.door').forEach((d,i)=>d.classList.toggle('on',i===n));P.style.setProperty('--c',r.c);
   P.innerHTML=`<div class="erback"><button type="button" class="erbk" aria-label="חזרה לדלתות"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>חזרה לדלתות</button><b>חדר ${n+1} · ${r.s}</b></div><div class="rflow">
-    <div class="rstep"><em>1</em><b>מעלים חומר</b><span>כל אחד פותח Notebook חדש, ומעלה כמקור את הטקסט של החדר או חומר משלו.</span></div>
-    <div class="rstep"><em>2</em><b>יוצרים תוצר</b><span>מפיקים מהמחברת תוצר אחד לכיתה. הרעיון של החדר למטה.</span></div>
-    <div class="rstep"><em>3</em><b>משתפים</b><span>מעלים את התוצר, או צילום מסך שלו, ללוח התוצרים.</span></div></div>
-   <div class="ercols erroom">${r.tests.map(t=>`<div class="etest"><small>${t[0]}</small><b>${t[1]}</b><span class="elinks"><a href="${TDOC[t[0].split(' · ')[0]][0]}" target="_blank" rel="noopener">הטקסט לשיעור ←</a></span></div>`).join('')}
-   <div class="enote"><b>רעיון לתוצר:</b> ${r.bonus}</div><a class="ebtn" href="${EXAMDOC}" target="_blank" rel="noopener">תיקיית כל המבחנים</a></div>`;P.querySelector('.erbk').onclick=()=>{P.innerHTML=''};};
- document.querySelectorAll('.door').forEach(d=>d.addEventListener('click',()=>show(+d.dataset.room)))}
+    <div class="rstep"><em>1</em><b>מעלים חומר</b><span>כל אחד פותח Notebook חדש ומעלה חומר שלו: שיעור, פרק או דף עבודה מהמקצוע.</span></div>
+    <div class="rstep"><em>2</em><b>כל אחד יוצר משהו אחר</b><span>מתחלקים בחדר: כל אחד בוחר תוצר אחר מהרשימה למטה.</span></div>
+    <div class="rstep"><em>3</em><b>מוסיפים שקף</b><span>כל אחד מוסיף שקף למצגת של החדר: צילום מסך או קובץ, וקישור לתוצר.</span></div></div>
+   <div class="rprods">${PRODS.map(x=>`<span>${x}</span>`).join('')}</div>
+   <button type="button" class="ebtn rdopen">המצגת של החדר</button>`;P.querySelector('.erbk').onclick=()=>{P.innerHTML=''};};
+ document.querySelectorAll('.door').forEach(d=>d.addEventListener('click',()=>show(+d.dataset.room)));rdBind(document.getElementById('roomsRoot'))}
 function roomsInit(){const P=document.getElementById('roomPanel'),root=document.getElementById('roomsRoot');if(!P)return;
  const show=n=>{const r=ROOMS[n];RD.n=n;document.querySelectorAll('.door').forEach((d,i)=>d.classList.toggle('on',i===n));
   P.style.setProperty('--c',r.c);
   P.innerHTML=`<div class="rq"><em>חדר ${n+1}</em><b>${r.q}</b><button type="button" class="fbtn ycopy" data-url="${r.a.map(x=>x[1]).join('&#10;')}">העתקת כל הקישורים</button><button type="button" class="fbtn rdopen">המצגת של החדר</button></div><div class="ra">${r.a.map(x=>`<a class="fchip" href="${x[1]}" target="_blank" rel="noopener">${FILE_IC}${x[0]}</a>`).join('')}</div>`};
- document.querySelectorAll('.door').forEach(d=>d.addEventListener('click',()=>show(+d.dataset.room)));
+ document.querySelectorAll('.door').forEach(d=>d.addEventListener('click',()=>show(+d.dataset.room)));rdBind(root)}
+function rdBind(root){
  root.addEventListener('click',e=>{const t=e.target;
   if(t.closest('.raopen')){raOpen();return}
   if(t.closest('.rdopen')){rdOpen(RD.n);return}
@@ -1028,7 +1038,7 @@ function roomsInit(){const P=document.getElementById('roomPanel'),root=document.
    const r=new FileReader();r.onload=()=>{RD.file={name:f.name,type:f.type||'application/octet-stream',data:String(r.result).split(',')[1]||''};RD.img=null;root.querySelector('.rdpick').textContent='קובץ: '+f.name};r.readAsDataURL(f)}})}
 /* ===== המצגת של החדר: כל שקף הוא פוסט בלוח נפרד לכל חדר ===== */
 let RD={n:0,posts:[],i:0,timer:null,img:null,file:null,form:false,sig:'',loaded:false};
-const rdBoard=n=>'room'+SESSION+'-'+(n+1);
+const rdBoard=n=>'room-ashdod2-'+(n+1);
 function rdOpen(n){RD.n=n;RD.posts=[];RD.i=0;RD.sig='';RD.loaded=false;RD.form=false;document.getElementById('roomsRoot').classList.add('deck');rdDraw();rdLoad();
  clearInterval(RD.timer);RD.timer=setInterval(()=>{const root=document.getElementById('roomsRoot');if(!root||!root.classList.contains('deck')){clearInterval(RD.timer);return}if(!RD.form)rdLoad()},8000)}
 function rdCloseDeck(){clearInterval(RD.timer);const root=document.getElementById('roomsRoot');if(root)root.classList.remove('deck');const b=document.getElementById('rdBox');if(b)b.innerHTML=''}
@@ -1111,8 +1121,10 @@ const WIN={
  deck:()=>({t:'מצגת לשיעור',h:`
   ${steps('מעלים את כל חומרי השיעור','לוחצים: מצגת','בוחרים סוג מצגת','עורכים שקף')}
   <div class="pwrap">${pbox('מצגת לכיתה. מעט מילים בכל שקף, תמונות גדולות ושאלה לשיחה בכל שקף.')}${gal([['deck-1','בוחרים סוג מצגת'],['deck-2','המצגת'],['deck-3','עורכים שקף']])}</div>`}),
- rooms:()=>({t:'חדרים לפי מקצוע',h:`<div class="erow"><div class="doors">${ROOMS.map((r,n)=>`<button type="button" class="door" style="--c:${r.c}" data-room="${n}"><span class="dnum">חדר ${n+1}</span><span class="dsign"><b>${r.s}</b></span><i class="dknob"></i></button>`).join('')}</div>
-  <div class="erpanel" id="erPanel"></div></div>`,after:erInit}),
+ rooms:()=>({t:'חדרים לפי מקצוע',h:`<div id="roomsRoot"><div class="rmain"><div class="erow"><div class="doors">${ROOMS.map((r,n)=>`<button type="button" class="door" style="--c:${r.c}" data-room="${n}"><span class="dnum">חדר ${n+1}</span><span class="dsign"><b>${r.s}</b></span><i class="dknob"></i></button>`).join('')}</div>
+  <div class="erpanel" id="erPanel"></div></div>
+  <div class="raopenrow"><button type="button" class="raopen">הקרנת כל המצגות</button></div></div>
+  <div class="rdeck" id="rdBox"></div></div>`,after:erInit}),
  exam:()=>({t:'בדיקת מבחנים: Notebook שבודק לפי המחוון שלי',h:`<p class="elead">המבחן והמחוון הם המקורות. ה-Notebook בודק רק לפיהם.</p>
   <div class="ercols">${olist(['פותחים מחברת חדשה: "בדיקת מבחן".','מעלים כמקורות את המבחן ואת המחוון.','מדביקים בצ׳אט את הוראת הבדיקה, ואחריה תשובה של תלמיד.','משווים את הציון של ה-Notebook לציון שאתם הייתם נותנים.','יש פער? מחדדים את המחוון או את ההוראה, ובודקים שוב.'])}
   <div class="erside">${ex('הוראת הבדיקה',EXAM_PROMPT.replace(/\n/g,'<br>'))}<div class="enote"><b>טיפ:</b> אפשר לשמור את ההוראה בהגדרות הצ׳אט של המחברת, ואז לא צריך להדביק אותה כל פעם.</div></div></div>
@@ -1245,7 +1257,7 @@ function wheelInit(){const b=$b();wDraw();wCount();loadNames();clearInterval(win
 
 /* ===== לוח התוצרים (כמו פדלט): קיר חופשי או מדפים, פוסטים, לייקים ותגובות =====
    הכול נשמר בגיליון דרך הסקריפט משאבי-השתלמויות.gs */
-const PAD_ID='products-'+SESSION;
+const PAD_ID='products-ashdod-2';
 /* שם הקורס: הקבצים נשמרים בדרייב בתיקייה "תוצרי השתלמויות" > COURSE */
 const COURSE='פסגה אשדוד';
 const PAD_BG={sky:'linear-gradient(135deg,#CFE8FA,#EEF9FC)',mint:'linear-gradient(135deg,#CFF3E6,#F1FFF8)',peach:'linear-gradient(135deg,#FFD9C7,#FFF3EA)',lemon:'linear-gradient(135deg,#FFEDA8,#FFFAE3)',lavender:'linear-gradient(135deg,#DCD2FF,#F5F1FF)',pink:'linear-gradient(135deg,#FFD3E3,#FFF2F7)',cork:'radial-gradient(#B9895B 1.2px,transparent 1.6px) 0 0/16px 16px,#D6A97B',navy:'linear-gradient(135deg,#0B4F7C,#2B78C5)'};
