@@ -102,6 +102,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#EEF4F6;font-family:'H
 .etbl th{background:var(--blue);color:#fff;padding:14px 16px;text-align:right}
 .etbl td{padding:14px 16px;border-top:2px solid var(--soft)}
 .etbl td[contenteditable]{background:#FFFBEA;min-width:120px;font-weight:800;text-align:center;outline:none}
+.erroom .enote{grid-column:1/-1}.erroom .ebtn{grid-column:1/-1;justify-self:start;margin-top:0}
 .erow{display:flex;flex-direction:column;gap:22px}
 .erow .doors{display:flex;gap:18px;justify-content:center;zoom:.55}
 .erpanel{border-top:5px solid var(--c,var(--blue));padding-top:18px}
@@ -979,9 +980,8 @@ const ZOOM_PROMPT='הפוך את ההקלטה למדריך אישי בשבילי
 const olist=a=>`<ol class="esteps">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
 function erInit(){const P=document.getElementById('erPanel');if(!P)return;
  const show=n=>{const r=ROOMS[n];document.querySelectorAll('.door').forEach((d,i)=>d.classList.toggle('on',i===n));P.style.setProperty('--c',r.c);
-  P.innerHTML=`<div class="ercols">${olist(['בוחרים מבחן לפי השכבה שלכם.','פותחים מחברת ומעלים את המבחן והמחוון מהמסמך.','מדביקים את הוראת הבדיקה, ושולחים את שלוש התשובות אחת אחת.','רושמים את הציון של ה-Notebook מול הציון הצפוי.','יש פער? מחדדים את המחוון ובודקים שוב.','בונוס: '+r.bonus])}
-   <div class="erside">${r.tests.map(t=>`<div class="etest"><small>${t[0]}</small><b>${t[1]}</b><span class="esc">${['חזקה','חלקית','חלשה'].map((x,i)=>`<i>${x} <b>${t[2][i]}</b></i>`).join('')}</span></div>`).join('')}
-   <div class="enote"><b>שימו לב:</b> ${r.note}</div><a class="ebtn" href="${EXAMDOC}" target="_blank" rel="noopener">המבחנים והמחוונים</a></div></div>`};
+  P.innerHTML=`<div class="ercols erroom">${r.tests.map(t=>`<div class="etest"><small>${t[0]}</small><b>${t[1]}</b><span class="esc">${['חזקה','חלקית','חלשה'].map((x,i)=>`<i>${x} <b>${t[2][i]}</b></i>`).join('')}</span></div>`).join('')}
+   <div class="enote"><b>שימו לב:</b> ${r.note}</div><a class="ebtn" href="${EXAMDOC}" target="_blank" rel="noopener">המבחנים והמחוונים</a></div>`};
  document.querySelectorAll('.door').forEach(d=>d.addEventListener('click',()=>show(+d.dataset.room)));show(0)}
 function roomsInit(){const P=document.getElementById('roomPanel'),root=document.getElementById('roomsRoot');if(!P)return;
  const show=n=>{const r=ROOMS[n];RD.n=n;document.querySelectorAll('.door').forEach((d,i)=>d.classList.toggle('on',i===n));
