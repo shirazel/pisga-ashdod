@@ -102,11 +102,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#EEF4F6;font-family:'H
 .etbl th{background:var(--blue);color:#fff;padding:14px 16px;text-align:right}
 .etbl td{padding:14px 16px;border-top:2px solid var(--soft)}
 .etbl td[contenteditable]{background:#FFFBEA;min-width:120px;font-weight:800;text-align:center;outline:none}
-.erpanel:empty{display:none}
+.erpanel:empty{display:none}.erow:has(.erpanel:empty) .doors{zoom:1.05;margin-top:70px}
+.rflow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.rstep{background:var(--soft);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:4px;font-size:19px;line-height:1.4;border-top:5px solid var(--c,var(--blue))}
+.rstep em{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--c,var(--blue));color:#fff;font-weight:800;display:grid;place-items:center;font-size:17px}
+.rstep b{font-size:22px}
 .erroom .enote{grid-column:1/-1}.erroom .ebtn{grid-column:1/-1;justify-self:start;margin-top:0}
-.erow{display:flex;flex-direction:column;gap:22px}
-.erow .doors{display:flex;gap:18px;justify-content:center;zoom:.75;margin-top:10px}
-.erpanel{border-top:5px solid var(--c,var(--blue));padding-top:18px}
+.erow{display:flex;flex-direction:column;gap:10px}
+.erow .doors{display:flex;gap:18px;justify-content:center;zoom:.6;margin-top:6px}
+.erpanel{border-top:5px solid var(--c,var(--blue));padding-top:12px}
+.erroom{gap:12px}.erroom .etest{padding:10px 16px}.erroom .enote{padding:10px 18px}
 .eh{margin:0 0 12px;font-size:26px}.eh~.eh{margin-top:22px}
 .learned.q3{grid-template-columns:1fr 1fr 1fr}.learned.q3 li span{display:flex;flex-direction:column;gap:6px;font-weight:500}.learned.q3 li b{font-size:24px}
 .learned{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -981,7 +986,11 @@ const ZOOM_PROMPT='הפוך את ההקלטה למדריך אישי בשבילי
 const olist=a=>`<ol class="esteps">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
 function erInit(){const P=document.getElementById('erPanel');if(!P)return;
  const show=n=>{const r=ROOMS[n];document.querySelectorAll('.door').forEach((d,i)=>d.classList.toggle('on',i===n));P.style.setProperty('--c',r.c);
-  P.innerHTML=`<div class="ercols erroom">${r.tests.map(t=>`<div class="etest"><small>${t[0]}</small><b>${t[1]}</b><span class="esc">${['חזקה','חלקית','חלשה'].map((x,i)=>`<i>${x} <b>${t[2][i]}</b></i>`).join('')}</span></div>`).join('')}
+  P.innerHTML=`<div class="rflow">
+    <div class="rstep"><em>1</em><b>מורה אחד פותח</b><span>מורה אחד מהחדר פותח Notebook, מעלה את המבחן והמחוון, ומשתף את החדר בקישור.</span></div>
+    <div class="rstep"><em>2</em><b>כולם עונים</b><span>כל מורה עונה על המבחן כמו תלמיד, ומעלה את התשובה שלו ל-Notebook המשותף.</span></div>
+    <div class="rstep"><em>3</em><b>בודקים לפי המחוון</b><span>מבקשים מה-Notebook לבדוק כל תשובה לפי המחוון. מסכימים עם הציון?</span></div></div>
+   <div class="ercols erroom">${r.tests.map(t=>`<div class="etest"><small>${t[0]}</small><b>${t[1]}</b></div>`).join('')}
    <div class="enote"><b>שימו לב:</b> ${r.note}</div><a class="ebtn" href="${EXAMDOC}" target="_blank" rel="noopener">המבחנים והמחוונים</a></div>`};
  document.querySelectorAll('.door').forEach(d=>d.addEventListener('click',()=>show(+d.dataset.room)))}
 function roomsInit(){const P=document.getElementById('roomPanel'),root=document.getElementById('roomsRoot');if(!P)return;
