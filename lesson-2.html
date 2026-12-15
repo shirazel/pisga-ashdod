@@ -102,10 +102,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#EEF4F6;font-family:'H
 .etbl th{background:var(--blue);color:#fff;padding:14px 16px;text-align:right}
 .etbl td{padding:14px 16px;border-top:2px solid var(--soft)}
 .etbl td[contenteditable]{background:#FFFBEA;min-width:120px;font-weight:800;text-align:center;outline:none}
-.erpanel:empty{display:none}.erow:has(.erpanel:empty) .doors{zoom:.9;margin-top:20px}
+.erpanel:empty{display:none}
 .erroom .enote{grid-column:1/-1}.erroom .ebtn{grid-column:1/-1;justify-self:start;margin-top:0}
 .erow{display:flex;flex-direction:column;gap:22px}
-.erow .doors{display:flex;gap:18px;justify-content:center;zoom:.55}
+.erow .doors{display:flex;gap:18px;justify-content:center;zoom:.75;margin-top:10px}
 .erpanel{border-top:5px solid var(--c,var(--blue));padding-top:18px}
 .eh{margin:0 0 12px;font-size:26px}.eh~.eh{margin-top:22px}
 .learned.q3{grid-template-columns:1fr 1fr 1fr}.learned.q3 li span{display:flex;flex-direction:column;gap:6px;font-weight:500}.learned.q3 li b{font-size:24px}
@@ -290,9 +290,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#EEF4F6;font-family:'H
 .list:empty{display:none}
 /* חלון בגובה התוכן, בלי שטח ריק */
 .box{height:auto;max-height:800px}
-.box:has(.content.frame),.box:has(.timer){height:800px}
+.box:has(.content.frame),.box:has(.timer),.box:has(#erPanel){height:800px}
 .content{flex:0 1 auto}
-.box:has(.content.frame) .content,.box:has(.timer) .content{flex:1}
+.box:has(.content.frame) .content,.box:has(.timer) .content,.box:has(#erPanel) .content{flex:1}
 .panel.light{gap:12px}
 /* יותר חי, כמו המקור */
 .art{width:62px;height:62px;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
