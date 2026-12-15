@@ -102,6 +102,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#EEF4F6;font-family:'H
 .etbl th{background:var(--blue);color:#fff;padding:14px 16px;text-align:right}
 .etbl td{padding:14px 16px;border-top:2px solid var(--soft)}
 .etbl td[contenteditable]{background:#FFFBEA;min-width:120px;font-weight:800;text-align:center;outline:none}
+.erpanel:empty{display:none}.erow:has(.erpanel:empty) .doors{zoom:.9;margin-top:20px}
 .erroom .enote{grid-column:1/-1}.erroom .ebtn{grid-column:1/-1;justify-self:start;margin-top:0}
 .erow{display:flex;flex-direction:column;gap:22px}
 .erow .doors{display:flex;gap:18px;justify-content:center;zoom:.55}
@@ -982,7 +983,7 @@ function erInit(){const P=document.getElementById('erPanel');if(!P)return;
  const show=n=>{const r=ROOMS[n];document.querySelectorAll('.door').forEach((d,i)=>d.classList.toggle('on',i===n));P.style.setProperty('--c',r.c);
   P.innerHTML=`<div class="ercols erroom">${r.tests.map(t=>`<div class="etest"><small>${t[0]}</small><b>${t[1]}</b><span class="esc">${['חזקה','חלקית','חלשה'].map((x,i)=>`<i>${x} <b>${t[2][i]}</b></i>`).join('')}</span></div>`).join('')}
    <div class="enote"><b>שימו לב:</b> ${r.note}</div><a class="ebtn" href="${EXAMDOC}" target="_blank" rel="noopener">המבחנים והמחוונים</a></div>`};
- document.querySelectorAll('.door').forEach(d=>d.addEventListener('click',()=>show(+d.dataset.room)));show(0)}
+ document.querySelectorAll('.door').forEach(d=>d.addEventListener('click',()=>show(+d.dataset.room)))}
 function roomsInit(){const P=document.getElementById('roomPanel'),root=document.getElementById('roomsRoot');if(!P)return;
  const show=n=>{const r=ROOMS[n];RD.n=n;document.querySelectorAll('.door').forEach((d,i)=>d.classList.toggle('on',i===n));
   P.style.setProperty('--c',r.c);
@@ -1086,8 +1087,7 @@ const WIN={
  deck:()=>({t:'מצגת לשיעור',h:`
   ${steps('מעלים את כל חומרי השיעור','לוחצים: מצגת','בוחרים סוג מצגת','עורכים שקף')}
   <div class="pwrap">${pbox('מצגת לכיתה. מעט מילים בכל שקף, תמונות גדולות ושאלה לשיחה בכל שקף.')}${gal([['deck-1','בוחרים סוג מצגת'],['deck-2','המצגת'],['deck-3','עורכים שקף']])}</div>`}),
- rooms:()=>({t:'חדרים לפי מקצוע',h:`<p class="elead">בכל חדר שני מבחנים משכבות שונות. כל אחד בוחר את המבחן של השכבה שהוא מלמד. חוזרים למליאה עם דבר אחד שעבד ופער אחד שמצאתם.</p>
-  <div class="erow"><div class="doors">${ROOMS.map((r,n)=>`<button type="button" class="door" style="--c:${r.c}" data-room="${n}"><span class="dnum">חדר ${n+1}</span><span class="dsign"><b>${r.s}</b></span><i class="dknob"></i></button>`).join('')}</div>
+ rooms:()=>({t:'חדרים לפי מקצוע',h:`<div class="erow"><div class="doors">${ROOMS.map((r,n)=>`<button type="button" class="door" style="--c:${r.c}" data-room="${n}"><span class="dnum">חדר ${n+1}</span><span class="dsign"><b>${r.s}</b></span><i class="dknob"></i></button>`).join('')}</div>
   <div class="erpanel" id="erPanel"></div></div>`,after:erInit}),
  exam:()=>({t:'בדיקת מבחנים: Notebook שבודק לפי המחוון שלי',h:`<p class="elead">המבחן והמחוון הם המקורות. ה-Notebook בודק רק לפיהם.</p>
   <div class="ercols">${olist(['פותחים מחברת חדשה: "בדיקת מבחן".','מעלים כמקורות את המבחן ואת המחוון.','מדביקים בצ׳אט את הוראת הבדיקה, ואחריה תשובה של תלמיד.','משווים את הציון של ה-Notebook לציון הצפוי.','יש פער? מחדדים את המחוון או את ההוראה, ובודקים שוב.'])}
