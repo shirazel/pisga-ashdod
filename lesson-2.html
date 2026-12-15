@@ -102,6 +102,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#EEF4F6;font-family:'H
 .etbl th{background:var(--blue);color:#fff;padding:14px 16px;text-align:right}
 .etbl td{padding:14px 16px;border-top:2px solid var(--soft)}
 .etbl td[contenteditable]{background:#FFFBEA;min-width:120px;font-weight:800;text-align:center;outline:none}
+.erow:has(.erpanel:not(:empty)) .doors{display:none}.erow:has(.erpanel:not(:empty)) .erpanel{border-top:0;padding-top:0}.erback{display:flex;align-items:center;gap:18px;margin-bottom:16px;padding-bottom:12px;border-bottom:5px solid var(--c)}.erback b{font-size:30px;color:var(--c)}.erbk{display:inline-flex;align-items:center;gap:6px;background:var(--c);color:#fff;border:0;border-radius:40px;padding:8px 20px 8px 16px;font:700 19px Heebo,sans-serif;cursor:pointer}.erbk:hover{filter:brightness(1.08)}
 .erpanel:empty{display:none}.erow:has(.erpanel:empty) .doors{zoom:1.05;margin-top:70px}
 .rflow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
 .rstep{background:var(--soft);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:4px;font-size:19px;line-height:1.4;border-top:5px solid var(--c,var(--blue))}
@@ -986,12 +987,12 @@ const ZOOM_PROMPT='הפוך את ההקלטה למדריך אישי בשבילי
 const olist=a=>`<ol class="esteps">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
 function erInit(){const P=document.getElementById('erPanel');if(!P)return;
  const show=n=>{const r=ROOMS[n];document.querySelectorAll('.door').forEach((d,i)=>d.classList.toggle('on',i===n));P.style.setProperty('--c',r.c);
-  P.innerHTML=`<div class="rflow">
+  P.innerHTML=`<div class="erback"><button type="button" class="erbk" aria-label="חזרה לדלתות"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>חזרה לדלתות</button><b>חדר ${n+1} · ${r.s}</b></div><div class="rflow">
     <div class="rstep"><em>1</em><b>מורה אחד פותח</b><span>מורה אחד מהחדר פותח Notebook, מעלה את המבחן והמחוון, ומשתף את החדר בקישור.</span></div>
     <div class="rstep"><em>2</em><b>כולם עונים</b><span>כל מורה עונה על המבחן כמו תלמיד, ומעלה את התשובה שלו ל-Notebook המשותף.</span></div>
     <div class="rstep"><em>3</em><b>בודקים לפי המחוון</b><span>מבקשים מה-Notebook לבדוק כל תשובה לפי המחוון. מסכימים עם הציון?</span></div></div>
    <div class="ercols erroom">${r.tests.map(t=>`<a class="etest" href="${TDOC[t[0].split(' · ')[0]]}" target="_blank" rel="noopener"><small>${t[0]}</small><b>${t[1]}</b><i>פתיחת המבחן והמחוון ←</i></a>`).join('')}
-   <div class="enote"><b>שימו לב:</b> ${r.note}</div><a class="ebtn" href="${EXAMDOC}" target="_blank" rel="noopener">תיקיית כל המבחנים</a></div>`};
+   <div class="enote"><b>שימו לב:</b> ${r.note}</div><a class="ebtn" href="${EXAMDOC}" target="_blank" rel="noopener">תיקיית כל המבחנים</a></div>`;P.querySelector('.erbk').onclick=()=>{P.innerHTML=''};};
  document.querySelectorAll('.door').forEach(d=>d.addEventListener('click',()=>show(+d.dataset.room)))}
 function roomsInit(){const P=document.getElementById('roomPanel'),root=document.getElementById('roomsRoot');if(!P)return;
  const show=n=>{const r=ROOMS[n];RD.n=n;document.querySelectorAll('.door').forEach((d,i)=>d.classList.toggle('on',i===n));
