@@ -1086,7 +1086,8 @@ const WIN={
  deck:()=>({t:'מצגת לשיעור',h:`
   ${steps('מעלים את כל חומרי השיעור','לוחצים: מצגת','בוחרים סוג מצגת','עורכים שקף')}
   <div class="pwrap">${pbox('מצגת לכיתה. מעט מילים בכל שקף, תמונות גדולות ושאלה לשיחה בכל שקף.')}${gal([['deck-1','בוחרים סוג מצגת'],['deck-2','המצגת'],['deck-3','עורכים שקף']])}</div>`}),
- rooms:()=>({t:'חדרים לפי מקצוע',h:`<div class="erow"><div class="doors">${ROOMS.map((r,n)=>`<button type="button" class="door" style="--c:${r.c}" data-room="${n}"><span class="dnum">חדר ${n+1}</span><span class="dsign"><b>${r.s}</b></span><i class="dknob"></i></button>`).join('')}</div>
+ rooms:()=>({t:'חדרים לפי מקצוע',h:`<p class="elead">בכל חדר שני מבחנים משכבות שונות. כל אחד בוחר את המבחן של השכבה שהוא מלמד. חוזרים למליאה עם דבר אחד שעבד ופער אחד שמצאתם.</p>
+  <div class="erow"><div class="doors">${ROOMS.map((r,n)=>`<button type="button" class="door" style="--c:${r.c}" data-room="${n}"><span class="dnum">חדר ${n+1}</span><span class="dsign"><b>${r.s}</b></span><i class="dknob"></i></button>`).join('')}</div>
   <div class="erpanel" id="erPanel"></div></div>`,after:erInit}),
  exam:()=>({t:'בדיקת מבחנים: Notebook שבודק לפי המחוון שלי',h:`<p class="elead">המבחן והמחוון הם המקורות. ה-Notebook בודק רק לפיהם.</p>
   <div class="ercols">${olist(['פותחים מחברת חדשה: "בדיקת מבחן".','מעלים כמקורות את המבחן ואת המחוון.','מדביקים בצ׳אט את הוראת הבדיקה, ואחריה תשובה של תלמיד.','משווים את הציון של ה-Notebook לציון הצפוי.','יש פער? מחדדים את המחוון או את ההוראה, ובודקים שוב.'])}
