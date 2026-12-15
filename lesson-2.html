@@ -213,6 +213,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#EEF4F6;font-family:'H
 .rprods span{font:700 22px 'Heebo',sans-serif;padding:8px 20px;border-radius:999px;background:#fff;border:3px solid var(--c);color:var(--deep)}
 .erpanel .rdopen{align-self:center;font-size:26px;padding:12px 40px;background:var(--c);border:0;cursor:pointer}
 #roomsRoot{height:100%}
+.erpanel .rflow{flex:1}.erpanel .rstep{font-size:22px;padding:16px 22px}.erpanel .enote{padding:8px 16px;margin:0}
 .rbtns{display:flex;gap:16px;justify-content:center}
 .erpanel .rnb{font-size:26px;padding:12px 40px;background:#fff;color:var(--c);border:3px solid var(--c);align-self:center}
 .erpanel .rnb.off{opacity:.7}
@@ -1015,12 +1016,12 @@ const olist=a=>`<ol class="esteps">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
 function erInit(){const P=document.getElementById('erPanel');if(!P)return;
  const show=n=>{const r=ROOMS[n];RD.n=n;document.querySelectorAll('.door').forEach((d,i)=>d.classList.toggle('on',i===n));P.style.setProperty('--c',r.c);
   P.innerHTML=`<div class="erback"><button type="button" class="erbk" aria-label="חזרה לדלתות"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>חזרה לדלתות</button><b>חדר ${n+1} · ${r.s}</b></div><div class="rflow">
-    <div class="rstep"><em>1</em><b>Notebook של החדר</b><span>פותחים את ה-Notebook של החדר בכפתור למטה. כבר שיתפתי אתכם.</span></div>
+    <div class="rstep"><em>1</em><b>Notebook לחדר</b><span>אחד פותח Notebook, לוחץ על "שיתוף", מוסיף את המיילים של חברי החדר ושומר.</span></div>
     <div class="rstep"><em>2</em><b>כולם מוסיפים מקור</b><span>כל אחד מוסיף למחברת מקור אחד מהמקצוע: קובץ, קישור או טקסט.</span></div>
     <div class="rstep"><em>3</em><b>יוצרים תוצר</b><span>בוחרים יחד תוצר מהרשימה, ויוצרים אותו מכל המקורות.</span></div>
     <div class="rstep"><em>4</em><b>שקף במצגת</b><span>מוסיפים שקף עם השמות של כולם וקישור לתוצר.</span></div></div>
    <div class="rprods">${PRODS.map(x=>`<span>${x}</span>`).join('')}</div>
-   <div class="rbtns">${NB[n]?`<a class="ebtn rnb" href="${NB[n]}" target="_blank" rel="noopener">ה-Notebook של החדר</a>`:`<span class="ebtn rnb off">הקישור ל-Notebook יגיע בצ׳אט</span>`}<button type="button" class="ebtn rdopen">המצגת של החדר</button></div>`;P.querySelector('.erbk').onclick=()=>{P.innerHTML=''};};
+   <div class="enote"><b>שימו לב:</b> כולם נכנסים עם החשבון של משרד החינוך. אי אפשר לשתף עם חשבון פרטי.</div><div class="rbtns"><button type="button" class="ebtn rdopen">המצגת של החדר</button></div>`;P.querySelector('.erbk').onclick=()=>{P.innerHTML=''};};
  document.querySelectorAll('.door').forEach(d=>d.addEventListener('click',()=>show(+d.dataset.room)));rdBind(document.getElementById('roomsRoot'))}
 function roomsInit(){const P=document.getElementById('roomPanel'),root=document.getElementById('roomsRoot');if(!P)return;
  const show=n=>{const r=ROOMS[n];RD.n=n;document.querySelectorAll('.door').forEach((d,i)=>d.classList.toggle('on',i===n));
