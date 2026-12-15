@@ -198,7 +198,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#EEF4F6;font-family:'H
 .erow:has(.erpanel:empty) .doors{zoom:1.4;margin:auto}
 .erpanel:not(:empty){flex:1;display:flex;flex-direction:column;gap:18px}
 .erpanel .erback{margin-bottom:0}.erpanel .erback b{font-size:34px}.erbk{font-size:22px;padding:10px 24px 10px 18px}
-.erpanel .rflow{flex:1.4;margin:0;gap:20px}
+.erpanel .rflow{flex:1.4;margin:0;gap:20px;grid-template-columns:repeat(4,1fr)}
 .erpanel .rstep{padding:22px 26px;font-size:24px;line-height:1.45;gap:10px;justify-content:flex-start}
 .erpanel .rstep b{font-size:30px}.erpanel .rstep em{width:44px;height:44px;font-size:22px}
 .erpanel .erroom{flex:1;gap:18px;align-content:start}
@@ -1011,9 +1011,10 @@ const olist=a=>`<ol class="esteps">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
 function erInit(){const P=document.getElementById('erPanel');if(!P)return;
  const show=n=>{const r=ROOMS[n];RD.n=n;document.querySelectorAll('.door').forEach((d,i)=>d.classList.toggle('on',i===n));P.style.setProperty('--c',r.c);
   P.innerHTML=`<div class="erback"><button type="button" class="erbk" aria-label="חזרה לדלתות"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>חזרה לדלתות</button><b>חדר ${n+1} · ${r.s}</b></div><div class="rflow">
-    <div class="rstep"><em>1</em><b>בוחרים תוצר</b><span>החדר בוחר יחד תוצר אחד מהרשימה למטה.</span></div>
-    <div class="rstep"><em>2</em><b>יוצרים ב-Notebook</b><span>אחד משתף מסך, מעלים חומר מהמקצוע ויוצרים את התוצר יחד.</span></div>
-    <div class="rstep"><em>3</em><b>מעלים למצגת</b><span>מוסיפים שקף למצגת של החדר: צילום מסך או קובץ, וקישור לתוצר.</span></div></div>
+    <div class="rstep"><em>1</em><b>Notebook לחדר</b><span>אחד פותח Notebook ומשתף את כל חברי החדר כעורכים.</span></div>
+    <div class="rstep"><em>2</em><b>כולם מעלים חומר</b><span>כל אחד מוסיף למחברת מקור אחד מהמקצוע.</span></div>
+    <div class="rstep"><em>3</em><b>יוצרים תוצר</b><span>בוחרים יחד תוצר מהרשימה, ויוצרים אותו מכל המקורות.</span></div>
+    <div class="rstep"><em>4</em><b>שקף במצגת</b><span>מוסיפים שקף עם השמות של כולם וקישור לתוצר.</span></div></div>
    <div class="rprods">${PRODS.map(x=>`<span>${x}</span>`).join('')}</div>
    <button type="button" class="ebtn rdopen">המצגת של החדר</button>`;P.querySelector('.erbk').onclick=()=>{P.innerHTML=''};};
  document.querySelectorAll('.door').forEach(d=>d.addEventListener('click',()=>show(+d.dataset.room)));rdBind(document.getElementById('roomsRoot'))}
@@ -1123,7 +1124,7 @@ const WIN={
   <div class="pwrap">${pbox('מצגת לכיתה. מעט מילים בכל שקף, תמונות גדולות ושאלה לשיחה בכל שקף.')}${gal([['deck-1','בוחרים סוג מצגת'],['deck-2','המצגת'],['deck-3','עורכים שקף']])}</div>`}),
  rooms:()=>({t:'חדרים לפי מקצוע',h:`<div id="roomsRoot"><div class="rmain"><div class="erow"><div class="doors">${ROOMS.map((r,n)=>`<button type="button" class="door" style="--c:${r.c}" data-room="${n}"><span class="dnum">חדר ${n+1}</span><span class="dsign"><b>${r.s}</b></span><i class="dknob"></i></button>`).join('')}</div>
   <div class="erpanel" id="erPanel"></div></div>
-  <div class="raopenrow"><button type="button" class="raopen">הקרנת כל המצגות</button></div></div>
+  <div class="raopenrow"><button type="button" class="raopen">המצגת השיתופית: הקרנת כל החדרים</button></div></div>
   <div class="rdeck" id="rdBox"></div></div>`,after:erInit}),
  exam:()=>({t:'בדיקת מבחנים: Notebook שבודק לפי המחוון שלי',h:`<p class="elead">המבחן והמחוון הם המקורות. ה-Notebook בודק רק לפיהם.</p>
   <div class="ercols">${olist(['פותחים מחברת חדשה: "בדיקת מבחן".','מעלים כמקורות את המבחן ואת המחוון.','מדביקים בצ׳אט את הוראת הבדיקה, ואחריה תשובה של תלמיד.','משווים את הציון של ה-Notebook לציון שאתם הייתם נותנים.','יש פער? מחדדים את המחוון או את ההוראה, ובודקים שוב.'])}
