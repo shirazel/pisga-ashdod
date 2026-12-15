@@ -213,6 +213,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#EEF4F6;font-family:'H
 .rprods span{font:700 22px 'Heebo',sans-serif;padding:8px 20px;border-radius:999px;background:#fff;border:3px solid var(--c);color:var(--deep)}
 .erpanel .rdopen{align-self:center;font-size:26px;padding:12px 40px;background:var(--c);border:0;cursor:pointer}
 #roomsRoot{height:100%}
+.ytrow{display:flex;align-items:center;gap:12px;justify-content:center;margin:0 0 14px;font-size:20px}
 .erpanel .rflow{flex:1}.erpanel .rstep{font-size:22px;padding:16px 22px}.erpanel .enote{padding:8px 16px;margin:0}
 .rbtns{display:flex;gap:16px;justify-content:center}
 .erpanel .rnb{font-size:26px;padding:12px 40px;background:#fff;color:var(--c);border:3px solid var(--c);align-self:center}
@@ -1118,6 +1119,7 @@ const WIN={
   <div class="pwrap">${pbox('מכתב קצר להורים על מה שלמדנו השבוע. שפה פשוטה, כותרת גדולה ואיורים.')}${gal([['letter-1','בוחרים סגנון וכותבים בקשה'],['letter-2','המכתב להורים']])}</div>`}),
  yt:()=>({t:'מסרטון למערך שיעור',h:`
   ${steps('מדביקים קישור ליוטיוב','שואלים: על מה הסרטון?','מבקשים מערך שיעור')}
+  <div class="ytrow"><b>סרטון לתרגול:</b>${ytc('QLZ2k_ew2ww','איך דבורים מכינות דבש? · מכון דוידסון')}</div>
   <div class="pwrap">${pbox('מערך שיעור של 45 דקות על הסרטון: פתיחה, פעילות בזוגות וסיכום.')}${gal([['yt-1','מדביקים את הקישור'],['yt-2','מערך השיעור']])}</div>`}),
  podcast:()=>({t:'פודקאסט',h:`
   ${steps('מעלים טקסט','לוחצים: סקירה קולית','כותבים מה רוצים')}
