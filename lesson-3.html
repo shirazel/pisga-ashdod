@@ -893,6 +893,8 @@ a.rdlbtn:hover{transform:translateY(-2px)}
 .vxc em{font-style:normal;font-size:22px;font-weight:700;color:var(--muted);text-align:center}
 .mockw{display:flex;flex-direction:column;gap:26px;height:100%}
 .mockw .gal{flex:1;min-height:0}
+.kn-ex .eh{margin-bottom:6px}.kn-ex p{margin:0;font-size:21px;line-height:1.45}
+.mockw:has(.kn-ex){gap:18px}
 .mockw .gal .fig,.mockw .gal .ph{height:100%;min-height:0}
 .mockrow{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;align-items:center}
 .mockrow img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;box-shadow:0 10px 24px -10px rgba(11,79,124,.4)}
@@ -1172,7 +1174,7 @@ const WIN={
  examples:()=>({t:'דוגמאות: חידות ויזואליות',h:`<div class="ercols">${EXAMPLES.map(x=>`<div class="ex"><small>${x.t}</small><span>${x.s}</span><br><a class="ebtn" href="${x.u}" target="_blank" rel="noopener">${x.b}</a></div>`).join('')}</div>`}),
  gens:()=>({t:'מחוללי תמונות',h:`<div class="gens">${GENS.map(g=>`<a class="gen" href="${g.u}" target="_blank" rel="noopener"><img src="${IMG}${g.l}" alt=""><b>${g.n}</b><em>${g.v}</em><ul>${g.p.map(x=>`<li>${x}</li>`).join('')}</ul></a>`).join('')}</div>`}),
  riddle:()=>({t:'ביטוי חזותי לפתגם/ניב או רעיון',h:`<div class="vx">${[['המשמעות המילולית','אוזניים לכותל: קיר + אוזניים.','r1-1','נפל בפח'],['המשמעות הרעיונית','אוזניים שמקשיבות ושומעות הכול.','r1-2','פרפרים בבטן'],['לשלב','גם המילים וגם הרעיון, בתמונה אחת.','r4-3','אוזניים לכותל']].map(x=>`<div class="vxc"><b>${x[0]}</b><span>${x[1]}</span><img src="${IMG}${x[2]}.jpg" alt=""><em>${x[3]}</em></div>`).join('')}</div>`}),
- knoll:()=>({t:'Knolling',h:`<div class="mockw">${ex('פרומפט',KNOLL_PROMPT)}${gal([['knoll-1','']],'nocap')}</div>`}),
+ knoll:()=>({t:'Knolling',h:`<div class="mockw"><div class="kn-ex"><h3 class="eh">מה זה Knolling?</h3><p>סידור של חפצים על משטח, מצולמים מלמעלה, בשורות מסודרות ובזוויות ישרות. כל חפץ עומד לבד, עם רווח קבוע ביניהם. במבט אחד רואים את כל מה ששייך לנושא אחד: ציוד לטיול, כלים של מקצוע או מרכיבים של מתכון.</p></div>${ex('פרומפט',KNOLL_PROMPT)}${gal([['knoll-1','']],'nocap')}</div>`}),
  rooms:()=>({t:'חידות לט״ו בשבט',h:`<div id="roomsRoot"><div class="rmain"><div class="erow"><div class="doors">${ROOMS.map((r,n)=>`<button type="button" class="door" style="--c:${r.c}" data-room="${n}"><span class="dnum">חדר ${n+1}</span><span class="dsign"><b>${r.s}</b></span><i class="dknob"></i></button>`).join('')}</div>
   <div class="erpanel" id="erPanel"></div></div>
   <div class="raopenrow"><button type="button" class="raopen">פותרים יחד: הקרנת החידות של כל החדרים</button></div></div>
