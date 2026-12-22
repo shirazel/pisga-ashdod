@@ -322,9 +322,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#EEF4F6;font-family:'H
 .panel.light .row.white .ic svg{width:26px;height:26px}
 .list:empty{display:none}
 /* חלון בגובה התוכן, בלי שטח ריק */
-.box{height:auto;max-height:800px}
+.box{height:800px;max-height:800px}
 .box:has(.content.frame),.box:has(.timer),.box:has(#erPanel){height:800px}
-.content{flex:0 1 auto}
+.content{flex:1}
 .box:has(.content.frame) .content,.box:has(.timer) .content,.box:has(#erPanel) .content{flex:1}
 .panel.light{gap:12px}
 /* יותר חי, כמו המקור */
@@ -563,7 +563,7 @@ button.wheel{border:0;cursor:pointer;font-family:'Heebo',sans-serif}
 .ilist2 li .iwho{font-size:21px}
 .ilist2 li.iempty{font-size:25px}
 /* לוח התוצרים (כמו פדלט) */
-.box:has(.pad){width:1480px;height:840px}
+.box:has(.pad){width:1280px;height:800px}
 .box:has(.pad) .content{flex:1;padding:0;overflow:hidden}
 .pad{position:relative;height:100%;display:flex;flex-direction:column;background:linear-gradient(135deg,#CFE8FA,#EEF9FC)}
 .padhd{display:flex;align-items:center;gap:12px;padding:14px 28px;background:rgba(255,255,255,.75);backdrop-filter:blur(6px)}
@@ -864,6 +864,14 @@ a.rdlbtn:hover{transform:translateY(-2px)}
 .rdform input:focus{outline:0;border-color:var(--c)}
 .rdpickrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .rdpick{font-size:20px;color:var(--muted)}
+.rdfoot{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.rdfoot .rdwho{margin-inline-start:auto}
+.rdrev{font:700 24px 'Heebo',sans-serif;border:0;border-radius:999px;background:var(--c);color:#fff;padding:8px 30px;cursor:pointer;box-shadow:0 4px 10px rgba(11,79,124,.2)}
+.rdrev:disabled{opacity:.45;cursor:default}
+.rdrev.shown{background:#fff;color:var(--deep);border:3px solid var(--c);cursor:default}
+.raslide .rdrev{align-self:center;font-size:34px;padding:10px 50px;margin-bottom:8px}
+.rdph{width:100%;height:100%;border:3px dashed var(--c);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:var(--muted)}
+.rdform input.rdans{font:500 24px 'Heebo',sans-serif;border:2px solid #D9E4EA;border-radius:12px;padding:10px 16px;width:100%}
 .rdmsg{font-size:20px;font-weight:700;color:#C0392B}
 .rdstrip{flex:0 0 220px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;padding:2px}
 .rdth{display:flex;align-items:center;gap:10px;border:2px solid #D9E4EA;border-radius:12px;background:#fff;padding:8px 10px;cursor:pointer;font:600 18px 'Heebo',sans-serif;color:var(--ink);text-align:right}
@@ -933,8 +941,8 @@ a.rdlbtn:hover{transform:translateY(-2px)}
     <div class="panel blue">
       <div class="phead">חלק 2 · חידות ויזואליות</div>
             <div role="button" tabindex="0" data-move class="act" data-open="pause"><span class="art"><svg class="a" viewBox="0 0 64 64"><circle cx="32" cy="34" r="24" fill="#fff" stroke="#FA7548" stroke-width="4"/><rect x="27" y="4" width="10" height="7" rx="2" fill="#FA7548"/><path d="M32 34V20M32 34l9 6" stroke="#0B4F7C" stroke-width="4" stroke-linecap="round"/></svg></span><span data-edit>הפסקה<small>15 דקות</small></span></div>
-<div role="button" tabindex="0" data-move class="act" data-open="riddle"><span class="art"><svg class="a" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#E2448F"/><text x="32" y="45" text-anchor="middle" font-size="38" font-weight="800" fill="#fff" font-family="Arial">?</text><path d="M50 6l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#FFC83D"/></svg></span><span data-edit>איך מציירים ביטוי?<small>מילולי, רעיוני, או שילוב</small></span></div>
       <div role="button" tabindex="0" data-move class="act" data-open="knoll"><span class="art"><svg class="a" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="8" fill="#FFF3D6" stroke="#C98F00" stroke-width="2.5"/><circle cx="18" cy="18" r="7" fill="#E2448F"/><rect x="30" y="12" width="20" height="12" rx="3" fill="#3DBE7A"/><rect x="11" y="34" width="14" height="18" rx="3" fill="#2B78C5"/><circle cx="40" cy="43" r="9" fill="#FA7548"/></svg></span><span data-edit>Knolling<small>חפצים מסודרים, מבט מלמעלה</small></span></div>
+<div role="button" tabindex="0" data-move class="act" data-open="riddle"><span class="art"><svg class="a" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#E2448F"/><text x="32" y="45" text-anchor="middle" font-size="38" font-weight="800" fill="#fff" font-family="Arial">?</text><path d="M50 6l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#FFC83D"/></svg></span><span data-edit>ביטוי חזותי לפתגם/ניב או רעיון<small>מילולי, רעיוני, או שילוב</small></span></div>
       <div role="button" tabindex="0" data-move class="act y" data-open="rooms"><span class="art"><svg class="a" viewBox="0 0 64 64"><rect x="5" y="7" width="25" height="22" rx="5" fill="#2B78C5"/><rect x="34" y="7" width="25" height="22" rx="5" fill="#E2448F"/><rect x="5" y="35" width="25" height="22" rx="5" fill="#3DBE7A"/><rect x="34" y="35" width="25" height="22" rx="5" fill="#FFC83D"/><g fill="#fff"><circle cx="17.5" cy="15" r="4"/><path d="M10 26a7.5 7.5 0 0 1 15 0z"/><circle cx="46.5" cy="15" r="4"/><path d="M39 26a7.5 7.5 0 0 1 15 0z"/><circle cx="17.5" cy="43" r="4"/><path d="M10 54a7.5 7.5 0 0 1 15 0z"/><circle cx="46.5" cy="43" r="4"/><path d="M39 54a7.5 7.5 0 0 1 15 0z"/></g></svg></span><span data-edit>חידות לט״ו בשבט<small>בונים חידות בחדרים ופותרים יחד</small></span></div>
             <div role="button" tabindex="0" data-move class="act" data-open="learned"><span class="art"><svg class="a" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#3DBE7A"/><path d="M20 33l8 8 16-17" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-edit>סיכום<small>מה לוקחים לכיתה</small></span></div>
     </div>
@@ -1023,10 +1031,9 @@ const olist=a=>`<ol class="esteps">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
 function erInit(){const P=document.getElementById('erPanel');if(!P)return;
  const show=n=>{const r=ROOMS[n];RD.n=n;document.querySelectorAll('.door').forEach((d,i)=>d.classList.toggle('on',i===n));P.style.setProperty('--c',r.c);
   P.innerHTML=`<div class="erback"><button type="button" class="erbk" aria-label="חזרה לדלתות"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>חזרה לדלתות</button><b>חדר ${n+1} · ${r.s}</b></div><div class="rflow">
-    <div class="rstep"><em>1</em><b>פותרים</b><span>במצגת של החדר מחכות 3 חידות. איזה ביטוי מסתתר בכל אחת?</span></div>
-    <div class="rstep"><em>2</em><b>בוחרים ביטוי</b><span>ביטוי אחד מהרשימה. לא מגלים לחדרים האחרים.</span></div>
-    <div class="rstep"><em>3</em><b>יוצרים</b><span>מילולי, רעיוני או שילוב? מתארים לג׳מיני מה לצייר.</span></div>
-    <div class="rstep"><em>4</em><b>שקף במצגת</b><span>מעלים את התמונה. בכותרת: "חידה מחדר ${n+1}". את התשובה שומרים בסוד.</span></div></div>
+    <div class="rstep"><em>1</em><b>בוחרים</b><span>לפחות 3 ביטויים מהרשימה. לא מגלים לחדרים האחרים.</span></div>
+    <div class="rstep"><em>2</em><b>מציירים</b><span>מילולי, רעיוני או שילוב? מתארים לג׳מיני מה לצייר.</span></div>
+    <div class="rstep"><em>3</em><b>משתפים</b><span>במצגת של החדר: משכפלים שקף, מעלים את התמונה וכותבים את הביטוי.</span></div></div>
    <div class="rprods">${r.items.map(x=>`<span>${x}</span>`).join('')}</div>
    <div class="rbtns"><button type="button" class="ebtn rdopen">המצגת של החדר</button></div>`;P.querySelector('.erbk').onclick=()=>{P.innerHTML=''};};
  document.querySelectorAll('.door').forEach(d=>d.addEventListener('click',()=>show(+d.dataset.room)));rdBind(document.getElementById('roomsRoot'))}
@@ -1040,7 +1047,8 @@ function rdBind(root){
   if(t.closest('.raopen')){raOpen();return}
   if(t.closest('.rdopen')){rdOpen(RD.n);return}
   if(t.closest('.rdback')){rdCloseDeck();return}
-  if(t.closest('.rdadd')){rdForm();return}
+  if(t.closest('.rdadd')||t.closest('.rddup')){rdForm();return}
+  const rv=t.closest('.rdrev');if(rv&&rv.dataset.a){rv.textContent=rv.dataset.a;rv.classList.add('shown');return}
   if(t.closest('.rdcancel')){RD.form=false;rdDraw();return}
   if(t.closest('.rdsave')){rdSave();return}
   const th=t.closest('.rdth');if(th){RD.i=+th.dataset.i;rdDraw();return}
@@ -1052,42 +1060,39 @@ function rdBind(root){
 /* ===== המצגת של החדר: כל שקף הוא פוסט בלוח נפרד לכל חדר ===== */
 let RD={n:0,posts:[],i:0,timer:null,img:null,file:null,form:false,sig:'',loaded:false};
 const rdBoard=n=>'room-ashdod3-'+(n+1);
-function rdOpen(n){RD.n=n;RD.posts=roomPics(n);RD.i=0;RD.sig='';RD.loaded=false;RD.form=false;document.getElementById('roomsRoot').classList.add('deck');rdDraw();rdLoad();
+function rdOpen(n){RD.n=n;RD.posts=[];RD.i=0;RD.sig='';RD.loaded=false;RD.form=false;document.getElementById('roomsRoot').classList.add('deck');rdDraw();rdLoad();
  clearInterval(RD.timer);RD.timer=setInterval(()=>{const root=document.getElementById('roomsRoot');if(!root||!root.classList.contains('deck')){clearInterval(RD.timer);return}if(!RD.form)rdLoad()},8000)}
 function rdCloseDeck(){clearInterval(RD.timer);const root=document.getElementById('roomsRoot');if(root)root.classList.remove('deck');const b=document.getElementById('rdBox');if(b)b.innerHTML=''}
 function rdLoad(toLast){if(!IDEAS_API){setTimeout(()=>rdLoad(toLast),800);return}const n=RD.n;
  jsonp(IDEAS_API+'?action=pad&board='+encodeURIComponent(rdBoard(n))).then(r=>{if(!r||!r.ok||n!==RD.n)return;const sig=r.posts.map(p=>p.id).join(',');const first=!RD.loaded;RD.loaded=true;
-  if(sig===RD.sig&&!first&&!toLast)return;RD.sig=sig;RD.posts=roomPics(n).concat(r.posts);if(toLast||RD.i>=RD.posts.length)RD.i=Math.max(0,RD.posts.length-1);if(!RD.form)rdDraw()}).catch(()=>{})}
+  if(sig===RD.sig&&!first&&!toLast)return;RD.sig=sig;RD.posts=r.posts;if(toLast||RD.i>=RD.posts.length)RD.i=Math.max(0,RD.posts.length-1);if(!RD.form)rdDraw()}).catch(()=>{})}
 function rdMedia(p){const im=padImgs(p)[0];if(im)return `<img class="rdimg" src="${esc(im)}" alt="" onerror="padImgRetry(this)">`;
  if(p.file){const t=p.fileType||'';if(/^audio\//.test(t))return `<div class="rdaud"><audio controls preload="none" src="${drivePlay(p.file)}"></audio></div>`;
   if(/^video\//.test(t)||t==='application/pdf')return `<iframe class="rdframe" src="${driveFrame(p.file)}" allow="autoplay" allowfullscreen></iframe>`;
   return `<a class="pcfile" href="${driveView(p.file)}" target="_blank" rel="noopener">${IC.file}<span>${esc(p.fileName||'קובץ')}</span></a>`}return ''}
 /* קישור בשקף: על הכותרת (טקסט) או על כפתור (צורה). הקישור נשמר בשדה link, וכפתור מסומן בשדה text כך: linkbtn:הכיתוב */
 function rdLink(p){const u=String(p.link||'').trim();return /^https?:\/\//i.test(u)?u:''}
+/* הביטוי של החידה נשמר בשדה text כך: answer:הביטוי, ונחשף בלחיצה */
+function rdAns(p){const m=/^answer:([\s\S]*)$/.exec(p.text||'');return m?m[1].trim():''}
+function rdReveal(p){const a=rdAns(p);return a?`<button type="button" class="rdrev" data-a="${esc(a)}">חשיפת הביטוי</button>`:''}
 function rdIsBtn(p){return /^linkbtn:/.test(p.text||'')}
 function rdTitle(p){const u=rdLink(p),t=esc(p.title||'');return u&&t&&!rdIsBtn(p)?`<a class="rdlnk" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:t}
 function rdBtn(p){const u=rdLink(p);if(!u||(!rdIsBtn(p)&&p.title))return '';return `<a class="rdlbtn" href="${esc(u)}" target="_blank" rel="noopener">${esc(String(p.text||'').replace(/^linkbtn:/,'')||'לקישור')}</a>`}
 function rdDraw(){const box=document.getElementById('rdBox');if(!box)return;const r=ROOMS[RD.n],n=RD.posts.length,p=RD.posts[RD.i];box.style.setProperty('--c',r.c);
  const slide=RD.form?`<div class="rdform"><b class="rdft">שקף חדש</b>
    <input class="rdname" maxlength="40" placeholder="שמות חברי הצוות" value="${esc(lsGet('rdNames'+RD.n,''))}">
-   <input class="rdtitle" maxlength="120" placeholder="כותרת השקף">
-   <input class="rdlink" maxlength="400" dir="ltr" placeholder="קישור (לא חובה)">
-   <div class="rdpickrow rdlk"><span>הקישור יהיה על:</span><label><input type="radio" name="rdlm" value="t" checked> הכותרת</label><label><input type="radio" name="rdlm" value="b"> כפתור</label><input class="rdlbl" maxlength="30" placeholder="מה כתוב על הכפתור"></div>
-   <div class="rdpickrow"><label class="rdbtn2">הוספת תמונה<input class="rdimgin" type="file" accept="image/*" hidden></label><label class="rdbtn2">הוספת סרטון או פודקאסט<input class="rdfilein" type="file" accept="audio/*,video/*,.pdf" hidden></label></div>
-   <span class="rdpick">תמונה, או קובץ וידאו / שמע עד 20MB</span>
+   <div class="rdpickrow"><label class="rdbtn2">העלאת תמונה<input class="rdimgin" type="file" accept="image/*" hidden></label><span class="rdpick">התמונה של החידה</span></div>
+   <input class="rdans" maxlength="120" placeholder="הביטוי (מוסתר עד החשיפה)">
    <div class="rdpickrow"><button type="button" class="rdbtn rdsave">הוספה למצגת</button><button type="button" class="rdbtn2 rdcancel">ביטול</button><span class="rdmsg"></span></div></div>`
-  :p?`<div class="rdslide"><b class="rdst">${rdTitle(p)}</b><div class="rdmed">${rdMedia(p)}</div>${rdBtn(p)}<span class="rdwho">${esc(p.name||'')}</span></div>`
-  :`<div class="rdslide rdempty"><b class="rdst">${RD.loaded?'חדר מס׳ '+(RD.n+1):'טוען...'}</b><span class="rdhint">${RD.loaded?'עוד אין שקפים. לוחצים על הפלוס ומוסיפים שקף.':''}</span></div>`;
+  :p?`<div class="rdslide"><b class="rdst">${rdTitle(p)}</b><div class="rdmed">${rdMedia(p)}</div>${rdBtn(p)}<div class="rdfoot">${rdReveal(p)}<button type="button" class="rdbtn2 rddup">שכפול שקף</button><span class="rdwho">${esc(p.name||'')}</span></div></div>`
+  :`<div class="rdslide"><b class="rdst">חידה מחדר ${RD.n+1}</b><div class="rdmed"><div class="rdph">${RD.loaded?'כאן תופיע התמונה':'טוען...'}</div></div><div class="rdfoot"><button type="button" class="rdrev" disabled>חשיפת הביטוי</button><button type="button" class="rdbtn2 rddup">שכפול שקף</button></div></div>`;
  box.innerHTML=`<div class="rdhd"><button type="button" class="rdbtn2 rdback">חזרה לדלתות</button><b>חדר ${RD.n+1} · ${esc(r.s)}</b><span class="rdcount">${n?`שקף ${RD.i+1} מתוך ${n}`:''}</span></div>
   <div class="rdbody"><div class="rdstage"><button type="button" class="rdnav" data-d="-1"${RD.i>0&&!RD.form?'':' disabled'}>${IC.prev}</button>${slide}<button type="button" class="rdnav" data-d="1"${RD.i<n-1&&!RD.form?'':' disabled'}>${IC.next}</button></div>
   <div class="rdstrip">${RD.posts.map((q,i)=>`<button type="button" class="rdth${i===RD.i&&!RD.form?' on':''}" data-i="${i}"><em>${i+1}</em><span>${esc(q.title||q.fileName||'שקף')}</span></button>`).join('')}<button type="button" class="rdadd" title="שקף חדש">+</button></div></div>`}
 function rdForm(){RD.form=true;RD.img=null;RD.file=null;rdDraw();const t=document.querySelector('.rdtitle');if(t)t.focus()}
 function rdSave(){const root=document.getElementById('roomsRoot'),msg=root.querySelector('.rdmsg'),btn=root.querySelector('.rdsave');
- const name=root.querySelector('.rdname').value.trim(),title=root.querySelector('.rdtitle').value.trim();
- let link=root.querySelector('.rdlink').value.trim();if(link&&!/^https?:\/\//i.test(link))link='https://'+link;
- const asBtn=!!link&&root.querySelector('input[name=rdlm]:checked').value==='b',text=asBtn?'linkbtn:'+root.querySelector('.rdlbl').value.trim():'';
- if(!name){msg.textContent='כתבו את שמות חברי הצוות.';return}if(!title&&!RD.img&&!RD.file&&!link){msg.textContent='השקף ריק.';return}
- if(link&&!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(link)){msg.textContent='הקישור לא תקין.';return}
+ const name=root.querySelector('.rdname').value.trim(),ans=root.querySelector('.rdans').value.trim(),title='חידה מחדר '+(RD.n+1),text=ans?'answer:'+ans:'',link='';
+ if(!name){msg.textContent='כתבו את שמות חברי הצוות.';return}if(!RD.img){msg.textContent='העלו את התמונה של החידה.';return}if(!ans){msg.textContent='כתבו את הביטוי.';return}
  if(!IDEAS_API){msg.textContent='המצגת עוד לא מחוברת. נסו שוב בעוד רגע.';return}
  lsSet('rdNames'+RD.n,name);btn.disabled=true;msg.textContent=RD.file?'מעלה קובץ, זה לוקח רגע...':RD.img?'מעלה תמונה...':'שומר...';
  fetch(IDEAS_API,{method:'POST',body:JSON.stringify({action:'padAdd',board:rdBoard(RD.n),course:COURSE,post:{name,title,text,link,shelf:''},file:RD.file,images:RD.img?[{type:'image/jpeg',data:RD.img}]:[],image:RD.img?{type:'image/jpeg',data:RD.img}:null})})
@@ -1096,11 +1101,11 @@ function rdSave(){const root=document.getElementById('roomsRoot'),msg=root.query
 /* ===== הקרנת כל המצגות: השקפים של כל החדרים ברצף, על כל המסך ===== */
 let RA={list:[],i:0,on:false};
 function raEl(){let el=document.getElementById('raShow');if(!el){el=document.createElement('div');el.id='raShow';document.getElementById('zoom').parentNode.appendChild(el);
-  el.addEventListener('click',e=>{const t=e.target;if(t.closest('.rax')){raClose();return}if(t.closest('.rafull')){padFull();return}const nv=t.closest('.ranav');if(nv&&!nv.disabled)raGo(+nv.dataset.d)})}return el}
+  el.addEventListener('click',e=>{const t=e.target;if(t.closest('.rax')){raClose();return}if(t.closest('.rafull')){padFull();return}const rv=t.closest('.rdrev');if(rv&&rv.dataset.a){rv.textContent=rv.dataset.a;rv.classList.add('shown');return}const nv=t.closest('.ranav');if(nv&&!nv.disabled)raGo(+nv.dataset.d)})}return el}
 function raOpen(){const el=raEl();RA.on=true;RA.list=[];RA.i=0;el.classList.add('on');el.innerHTML='<div class="ramsg">טוען את המצגות...</div><button type="button" class="rax" title="סגירה">×</button>';
- if(!IDEAS_API){RA.list=[];ROOMS.forEach((r,n)=>roomPics(n).forEach(q=>RA.list.push({p:q,n})));raDraw();return}
+ if(!IDEAS_API){RA.list=[];raDraw();return}
  const one=n=>jsonp(IDEAS_API+'?action=pad&board='+encodeURIComponent(rdBoard(n))).catch(()=>jsonp(IDEAS_API+'?action=pad&board='+encodeURIComponent(rdBoard(n)))).then(r=>r&&r.ok?r.posts:[]).catch(()=>[]);
- Promise.all(ROOMS.map((r,n)=>one(n))).then(all=>{if(!RA.on)return;RA.list=[];all.forEach((ps,n)=>roomPics(n).concat(ps).forEach(q=>RA.list.push({p:q,n})));RA.i=0;raDraw()})}
+ Promise.all(ROOMS.map((r,n)=>one(n))).then(all=>{if(!RA.on)return;RA.list=[];all.forEach((ps,n)=>ps.forEach(q=>RA.list.push({p:q,n})));RA.i=0;raDraw()})}
 function raClose(){RA.on=false;const el=document.getElementById('raShow');if(el){el.classList.remove('on');el.innerHTML=''}}
 function raGo(d){if(!RA.list.length)return;RA.i=Math.max(0,Math.min(RA.list.length-1,RA.i+d));raDraw()}
 function raDraw(){const el=raEl(),n=RA.list.length,x=RA.list[RA.i];
@@ -1108,7 +1113,7 @@ function raDraw(){const el=raEl(),n=RA.list.length,x=RA.list[RA.i];
  const r=ROOMS[x.n],p=x.p;el.style.setProperty('--c',r.c);
  el.innerHTML=`<div class="ratop"><em>חדר ${x.n+1}</em><b>${esc(r.s)}</b><span class="rasp"></span><span class="racount">שקף ${RA.i+1} מתוך ${n}</span><button type="button" class="rafull" title="מסך מלא">${IC.full}</button><button type="button" class="rax" title="סגירה">×</button></div>
   <div class="ramain"><button type="button" class="ranav" data-d="-1"${RA.i>0?'':' disabled'}>${IC.prev}</button>
-   <div class="raslide"><b class="rast">${rdTitle(p)}</b><div class="ramed">${rdMedia(p)}</div>${rdBtn(p)}<span class="rawho">${esc(p.name||'')}</span></div>
+   <div class="raslide"><b class="rast">${rdTitle(p)}</b><div class="ramed">${rdMedia(p)}</div>${rdBtn(p)}${rdReveal(p)}<span class="rawho">${esc(p.name||'')}</span></div>
    <button type="button" class="ranav" data-d="1"${RA.i<n-1?'':' disabled'}>${IC.next}</button></div>`}
 document.addEventListener('keydown',e=>{if(!RA.on)return;if(e.key==='Escape'){raClose();return}if(e.key==='ArrowLeft'||e.key===' '){e.preventDefault();raGo(1)}else if(e.key==='ArrowRight'){e.preventDefault();raGo(-1)}});
 /* ===== כרטיסיות למידה: דוגמה שמתהפכת בלחיצה ===== */
@@ -1134,7 +1139,7 @@ const WIN={
  mock:()=>({t:'מוקאפים',h:`
   <div class="pwrap">${ex('פרומפט','צירפתי את הלוגו שלי. צור מוקאפ מציאותי: הלוגו על [מוצר], על רקע לבן נקי, בתאורת סטודיו רכה. שמור על הלוגו בדיוק כמו שהוא: בלי לשנות צבעים, צורה או אותיות.')}${gal([['mock-1','']],'nocap')}</div>`}),
  examples:()=>({t:'דוגמאות: חידות ויזואליות',h:`<div class="ercols">${EXAMPLES.map(x=>`<div class="ex"><small>${x.t}</small><span>${x.s}</span><br><a class="ebtn" href="${x.u}" target="_blank" rel="noopener">${x.b}</a></div>`).join('')}</div>`}),
- riddle:()=>({t:'איך מציירים ביטוי?',h:`<div class="pwrap"><ul class="learned q3"><li><span><b>המשמעות המילולית</b>אוזניים לכותל: קיר + אוזניים.</span></li><li><span><b>המשמעות הרעיונית</b>אוזניים שמקשיבות ושומעות הכול.</span></li><li><span><b>לשלב</b>גם המילים וגם הרעיון, בתמונה אחת.</span></li></ul></div>`}),
+ riddle:()=>({t:'ביטוי חזותי לפתגם/ניב או רעיון',h:`<div class="pwrap"><ul class="learned q3"><li><span><b>המשמעות המילולית</b>אוזניים לכותל: קיר + אוזניים.</span></li><li><span><b>המשמעות הרעיונית</b>אוזניים שמקשיבות ושומעות הכול.</span></li><li><span><b>לשלב</b>גם המילים וגם הרעיון, בתמונה אחת.</span></li></ul></div>`}),
  knoll:()=>({t:'Knolling',h:`<p class="elead">מסדרים חפצים בשורות ובזוויות ישרות, ומצלמים מלמעלה.</p>
   <div class="ercols">${ex('שבעת המינים',KNOLL_PROMPT)}${ex('חידה: של מי התיק?',KNOLL_RIDDLE)}</div>`}),
  rooms:()=>({t:'חידות לט״ו בשבט',h:`<div id="roomsRoot"><div class="rmain"><div class="erow"><div class="doors">${ROOMS.map((r,n)=>`<button type="button" class="door" style="--c:${r.c}" data-room="${n}"><span class="dnum">חדר ${n+1}</span><span class="dsign"><b>${r.s}</b></span><i class="dknob"></i></button>`).join('')}</div>
