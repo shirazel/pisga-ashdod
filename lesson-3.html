@@ -778,6 +778,10 @@ a.fchip:hover{border-color:#E2448F;transform:translateY(-2px)}
 .raopenrow{display:flex;justify-content:center;margin-top:14px}
 .raopen{font:700 22px 'Heebo',sans-serif;border:0;border-radius:999px;background:var(--deep);color:#fff;padding:9px 30px;cursor:pointer}
 .raopen:hover{transform:translateY(-2px)}
+#raShow .raslide .rdimg{cursor:zoom-in}
+#raShow .razoom{position:absolute;inset:0;z-index:5;background:rgba(10,20,30,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+#raShow .razoom img{max-width:96%;max-height:94%;object-fit:contain;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#raShow .razx{position:absolute;top:18px;left:18px;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#2B78C5;font:700 30px 'Heebo',sans-serif;cursor:pointer}
 #raShow{position:absolute;inset:0;z-index:45;background:#F3F7F9;display:none;flex-direction:column;padding:26px 40px 30px}
 #raShow.on{display:flex}
 .ratop{display:flex;align-items:center;gap:16px;margin-bottom:16px}
@@ -1134,7 +1138,7 @@ function rdSave(){const root=document.getElementById('roomsRoot'),msg=root.query
 /* ===== הקרנת כל המצגות: השקפים של כל החדרים ברצף, על כל המסך ===== */
 let RA={list:[],i:0,on:false};
 function raEl(){let el=document.getElementById('raShow');if(!el){el=document.createElement('div');el.id='raShow';document.getElementById('zoom').parentNode.appendChild(el);
-  el.addEventListener('click',e=>{const t=e.target;if(t.closest('.rax')){raClose();return}if(t.closest('.rafull')){padFull();return}const rv=t.closest('.rdrev');if(rv&&rv.dataset.a){rv.textContent=rv.dataset.a;rv.classList.add('shown');return}const nv=t.closest('.ranav');if(nv&&!nv.disabled)raGo(+nv.dataset.d)})}return el}
+  el.addEventListener('click',e=>{const t=e.target;const zb=t.closest('.razoom');if(zb){zb.remove();return}const zi=t.closest('.raslide .rdimg');if(zi){const z=document.createElement('div');z.className='razoom';z.innerHTML=`<img src="${zi.src}" alt=""><button type="button" class="razx" title="סגירה">×</button>`;el.appendChild(z);return}if(t.closest('.rax')){raClose();return}if(t.closest('.rafull')){padFull();return}const rv=t.closest('.rdrev');if(rv&&rv.dataset.a){rv.textContent=rv.dataset.a;rv.classList.add('shown');return}const nv=t.closest('.ranav');if(nv&&!nv.disabled)raGo(+nv.dataset.d)})}return el}
 function raOpen(){const el=raEl();RA.on=true;RA.list=[];RA.i=0;el.classList.add('on');el.innerHTML='<div class="ramsg">טוען את המצגות...</div><button type="button" class="rax" title="סגירה">×</button>';
  if(!IDEAS_API){RA.list=[];raDraw();return}
  const one=n=>jsonp(IDEAS_API+'?action=pad&board='+encodeURIComponent(rdBoard(n))).catch(()=>jsonp(IDEAS_API+'?action=pad&board='+encodeURIComponent(rdBoard(n)))).then(r=>r&&r.ok?r.posts:[]).catch(()=>[]);
@@ -1148,7 +1152,7 @@ function raDraw(){const el=raEl(),n=RA.list.length,x=RA.list[RA.i];
   <div class="ramain"><button type="button" class="ranav" data-d="-1"${RA.i>0?'':' disabled'}>${IC.prev}</button>
    <div class="raslide"><b class="rast">${rdTitle(p)}</b><div class="ramed">${rdMedia(p)}</div>${rdBtn(p)}${rdReveal(p)}<span class="rawho">${esc(p.name||'')}</span></div>
    <button type="button" class="ranav" data-d="1"${RA.i<n-1?'':' disabled'}>${IC.next}</button></div>`}
-document.addEventListener('keydown',e=>{if(!RA.on)return;if(e.key==='Escape'){raClose();return}if(e.key==='ArrowLeft'||e.key===' '){e.preventDefault();raGo(1)}else if(e.key==='ArrowRight'){e.preventDefault();raGo(-1)}});
+document.addEventListener('keydown',e=>{if(!RA.on)return;const zz=document.querySelector('#raShow .razoom');if(zz){if(e.key==='Escape'){zz.remove()}return}if(e.key==='Escape'){raClose();return}if(e.key==='ArrowLeft'||e.key===' '){e.preventDefault();raGo(1)}else if(e.key==='ArrowRight'){e.preventDefault();raGo(-1)}});
 /* ===== כרטיסיות למידה: דוגמה שמתהפכת בלחיצה ===== */
 const FC=[['מוצק','לחומר יש צורה קבועה ונפח קבוע. למשל: קרח.'],['נוזל','לחומר יש נפח קבוע, והוא מקבל את צורת הכלי. למשל: מים.'],['גז','החומר ממלא את כל הכלי. למשל: אדי מים.'],['התאדות','מעבר מנוזל לגז, למשל כשמים מתחממים.'],['עיבוי','מעבר מגז לנוזל, למשל טיפות על כוס קרה.'],['קיפאון','מעבר מנוזל למוצק, כשמקררים מאוד.'],['התכה','מעבר ממוצק לנוזל, כמו קרח שנמס.']];
 function fcInit(){const c=document.getElementById('fcard');if(!c)return;let i=0;
