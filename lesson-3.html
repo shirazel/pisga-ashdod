@@ -782,6 +782,7 @@ a.fchip:hover{border-color:#E2448F;transform:translateY(-2px)}
 #raShow .razoom{position:absolute;inset:0;z-index:5;background:rgba(10,20,30,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out}
 #raShow .razoom img{max-width:96%;max-height:94%;object-fit:contain;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 #raShow .razx{position:absolute;top:18px;left:18px;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#2B78C5;font:700 30px 'Heebo',sans-serif;cursor:pointer}
+.rdfoot .rdbtn2,.rdfoot .rdrev{white-space:nowrap;flex:none}
 #raShow{position:absolute;inset:0;z-index:45;background:#F3F7F9;display:none;flex-direction:column;padding:26px 40px 30px}
 #raShow.on{display:flex}
 .ratop{display:flex;align-items:center;gap:16px;margin-bottom:16px}
@@ -1085,6 +1086,7 @@ function rdBind(root){
   if(t.closest('.rdopen')){rdOpen(RD.n);return}
   if(t.closest('.rdback')){rdCloseDeck();return}
   if(t.closest('.rdadd')||t.closest('.rddup')){rdForm();return}
+  if(t.closest('.rddel')){rdDel();return}
   const rv=t.closest('.rdrev');if(rv&&rv.dataset.a){rv.textContent=rv.dataset.a;rv.classList.add('shown');return}
   if(t.closest('.rdcancel')){RD.form=false;rdDraw();return}
   if(t.closest('.rdsave')){rdSave();return}
@@ -1121,7 +1123,7 @@ function rdDraw(){const box=document.getElementById('rdBox');if(!box)return;cons
    <div class="rdpickrow"><label class="rdbtn2">העלאת תמונה<input class="rdimgin" type="file" accept="image/*" hidden></label><span class="rdpick">התמונה של החידה</span></div>
    <input class="rdans" maxlength="120" placeholder="הביטוי (מוסתר עד החשיפה)">
    <div class="rdpickrow"><button type="button" class="rdbtn rdsave">הוספה למצגת</button><button type="button" class="rdbtn2 rdcancel">ביטול</button><span class="rdmsg"></span></div></div>`
-  :p?`<div class="rdslide"><b class="rdst">${rdTitle(p)}</b><div class="rdmed">${rdMedia(p)}</div>${rdBtn(p)}<div class="rdfoot">${rdReveal(p)}<button type="button" class="rdbtn2 rddup">שכפול שקף</button><span class="rdwho">${esc(p.name||'')}</span></div></div>`
+  :p?`<div class="rdslide"><b class="rdst">${rdTitle(p)}</b><div class="rdmed">${rdMedia(p)}</div>${rdBtn(p)}<div class="rdfoot">${rdReveal(p)}<button type="button" class="rdbtn2 rddup">שכפול שקף</button>${(padTokens()[p.id]||padEditorKey())?'<button type="button" class="rdbtn2 rddel">מחיקת שקף</button>':''}<span class="rdwho">${esc(p.name||'')}</span></div></div>`
   :`<div class="rdslide"><b class="rdst">חידה מחדר ${RD.n+1}</b><div class="rdmed"><div class="rdph">${RD.loaded?'כאן תופיע התמונה':'טוען...'}</div></div><div class="rdfoot"><button type="button" class="rdrev" disabled>חשיפת הביטוי</button><button type="button" class="rdbtn2 rddup">שכפול שקף</button></div></div>`;
  box.innerHTML=`<div class="rdhd"><button type="button" class="rdbtn2 rdback">חזרה לדלתות</button><b>חדר ${RD.n+1} · ${esc(r.s)}</b><span class="rdcount">${n?`שקף ${RD.i+1} מתוך ${n}`:''}</span></div>
   <div class="rdbody"><div class="rdstage"><button type="button" class="rdnav" data-d="-1"${RD.i>0&&!RD.form?'':' disabled'}>${IC.prev}</button>${slide}<button type="button" class="rdnav" data-d="1"${RD.i<n-1&&!RD.form?'':' disabled'}>${IC.next}</button></div>
@@ -1133,8 +1135,10 @@ function rdSave(){const root=document.getElementById('roomsRoot'),msg=root.query
  if(!IDEAS_API){msg.textContent='המצגת עוד לא מחוברת. נסו שוב בעוד רגע.';return}
  lsSet('rdNames'+RD.n,name);btn.disabled=true;msg.textContent=RD.file?'מעלה קובץ, זה לוקח רגע...':RD.img?'מעלה תמונה...':'שומר...';
  fetch(IDEAS_API,{method:'POST',body:JSON.stringify({action:'padAdd',board:rdBoard(RD.n),course:COURSE,post:{name,title,text,link,shelf:''},file:RD.file,images:RD.img?[{type:'image/jpeg',data:RD.img}]:[],image:RD.img?{type:'image/jpeg',data:RD.img}:null})})
-  .then(r=>r.json()).then(r=>{if(!r||!r.ok)throw new Error(r&&r.error||'שגיאה');RD.form=false;RD.img=null;RD.file=null;rdLoad(true)})
+  .then(r=>r.json()).then(r=>{if(!r||!r.ok)throw new Error(r&&r.error||'שגיאה');if(r.token){const t=padTokens();t[r.id]=r.token;lsSet('padTokens',JSON.stringify(t))}RD.form=false;RD.img=null;RD.file=null;rdLoad(true)})
   .catch(e=>{msg.textContent='לא הצלחנו לשמור: '+e.message;btn.disabled=false})}
+function rdDel(){const p=RD.posts[RD.i];if(!p||!IDEAS_API)return;if(!confirm('למחוק את השקף הזה?'))return;const b=document.querySelector('#roomsRoot .rddel');if(b){b.disabled=true;b.textContent='מוחק...'}
+ fetch(IDEAS_API,{method:'POST',body:JSON.stringify({action:'padDel',board:rdBoard(RD.n),course:COURSE,id:p.id,token:padTokens()[p.id]||'',editorKey:padEditorKey()})}).then(r=>r.json()).then(r=>{if(!r||!r.ok)throw new Error(r&&r.error||'שגיאה');RD.i=Math.max(0,RD.i-1);rdLoad()}).catch(e=>{alert('לא הצלחנו למחוק: '+e.message);if(b){b.disabled=false;b.textContent='מחיקת שקף'}})}
 /* ===== הקרנת כל המצגות: השקפים של כל החדרים ברצף, על כל המסך ===== */
 let RA={list:[],i:0,on:false};
 function raEl(){let el=document.getElementById('raShow');if(!el){el=document.createElement('div');el.id='raShow';document.getElementById('zoom').parentNode.appendChild(el);
